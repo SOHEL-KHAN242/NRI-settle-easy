@@ -42,7 +42,33 @@ NRI Settle Easy helps non-resident Indians plan a smooth move back to India. The
 Live Docker startup has not yet been verified on all environments. Use a running Docker Engine with Compose v2 or Docker Desktop with Linux containers, and leave host ports **`8000`** and **`5432`** free.
 
 ### 1. Configure Environment
-From the repository root, create the root `.env` file if it does not already exist:
+From the repository root, create the root .env if it does not already exist.
 
-```bash
 cp -n .env.example .env
+Set SECRET_KEY in that file to a long random value. Replace the example value before starting. Compose supplies the database URL, so no backend/.env is needed.
+
+docker compose config -q
+docker compose up --build -d
+docker compose ps
+Compose waits for PostgreSQL to become healthy, applies migrations, seeds the five resources and starts Uvicorn. Wait for the app to become healthy. If startup fails, run docker compose logs app postgres.
+
+Service	Local URL
+Website	http://localhost:8000/
+Interactive API docs	http://localhost:8000/docs
+Public resources API	http://localhost:8000/api/v1/resources
+Health check	http://localhost:8000/health
+The seed loader inserts missing category and title pairs. It leaves existing rows unchanged, so older databases may still contain placeholders.
+
+Shut down
+Run docker compose stop to stop the containers temporarily or docker compose down to remove the containers and network. Both preserve the PostgreSQL volume.
+
+Contribution
+This project made in group with 18 member and 1 group leader
+
+Group leader : Kusumanjali
+
+team member: Sohel khan
+
+Task: Containerise the application using Docker compose and Dockerfile. ( I write Docker file and compose file as well and run it successfully )
+
+Team leader repo link: https://github.com/Kusumanjali-29/NRI-settle-easy.git
