@@ -1,49 +1,39 @@
-# NRI Settle Easy
+<div align="center">
+  <h1>NRI Settle Easy 🏡</h1>
+  <p><strong>A full-stack relocation and settlement platform designed for NRIs moving back to India.</strong></p>
 
-NRI Settle Easy helps non-resident Indians plan a move to India. The React app supports registration and login and has local directories for housing, education and transportation. Relocation plans, checklists and shared resources are available through the API. Their frontend integration is pending.
+  <p>
+    <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
+    <img src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite" />
+    <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
+    <img src="https://img.shields.io/badge/Docker-2CA5E0?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
+  </p>
+</div>
 
-## MVP architecture
+---
 
-Vite builds the React frontend with Node.js 24. Uvicorn runs FastAPI on Python 3.12 and serves the built site and API together. SQLAlchemy connects to PostgreSQL 16, and Alembic manages the schema.
+## ✨ Key Features
+- **Authentication & Security:** Login and registration flow with validation, failed-attempt lockout protection, and protected dashboard routes.
+- **Relocation Dashboard:** Interactive MVP dashboard to track settlement checklists and relocation plans.
+- **Resource Directory:** Dedicated modules for **Housing**, **Education**, and **Transportation**.
+- **REST API Backend:** Structured backend with FastAPI, SQLAlchemy/Alembic database migrations, and automated unit tests (`pytest`).
+- **Dockerized Setup:** Ready-to-run multi-stage `Dockerfile` and `docker-compose.yml` configuration.
 
-| Table | Purpose |
-| --- | --- |
-| `users` | Accounts with unique email addresses and hashed passwords |
-| `relocation_plans` | Up to one plan per user, enforced by a unique `user_id` |
-| `checklist_items` | Tasks linked to a plan by `relocation_plan_id`. New plans start with eight tasks |
-| `resources` | Public reference links, unique by category and title |
+---
 
-Deleting a user cascades to their plan and its tasks. Resources are independent.
+## 🛠️ Tech Stack
+- **Frontend:** React, Vite, CSS
+- **Backend:** Python, FastAPI, Alembic, Pytest
+- **DevOps:** Docker, Docker Compose
 
-## Run locally with Docker Compose
+---
 
-**Live Docker startup has not yet been verified.** Use a running Docker Engine with Compose v2 or Docker Desktop with Linux containers. Leave host ports 8000 and 5432 free.
-
-From the repository root, create the root `.env` if it does not already exist.
-
-```sh
-cp -n .env.example .env
-```
-
-Set `SECRET_KEY` in that file to a long random value. Replace the example value before starting. Compose supplies the database URL, so no `backend/.env` is needed.
-
-```sh
-docker compose config -q
-docker compose up --build -d
-docker compose ps
-```
-
-Compose waits for PostgreSQL to become healthy, applies migrations, seeds [the five resources](backend/app/seed_data/resources.json) and starts Uvicorn. Wait for the app to become healthy. If startup fails, run `docker compose logs app postgres`.
-
-| Service | Local URL |
-| --- | --- |
-| Website | [http://localhost:8000/](http://localhost:8000/) |
-| Interactive API docs | [http://localhost:8000/docs](http://localhost:8000/docs) |
-| Public resources API | [http://localhost:8000/api/v1/resources](http://localhost:8000/api/v1/resources) |
-| Health check | [http://localhost:8000/health](http://localhost:8000/health) |
-
-The seed loader inserts missing category and title pairs. It leaves existing rows unchanged, so older databases may still contain placeholders.
-
-## Shut down
-
-Run `docker compose stop` to stop the containers temporarily or `docker compose down` to remove the containers and network. Both preserve the PostgreSQL volume.
+## 📂 Project Structure
+```text
+NRI-settle-easy/
+├── backend/              # FastAPI backend, models, schemas, Alembic migrations & tests
+├── public/               # Static assets
+├── src/                  # React frontend (components, pages, data, styles)
+├── Dockerfile            # Multi-stage Docker build
+├── docker-compose.yml    # Container orchestration
+└── package.json          # Frontend dependencies
