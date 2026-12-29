@@ -46,8 +46,3 @@ From the repository root, create the root `.env` file if it does not already exi
 
 ```bash
 cp -n .env.example .env
-Bashdocker compose config -q
-docker compose up --build -d
-docker compose ps
-Compose waits for PostgreSQL to become healthy, applies migrations, seeds the five resources and starts Uvicorn. Wait for the app to become healthy. If startup fails, run:Bashdocker compose logs app postgres
-ServiceLocal URLWebsitehttp://localhost:8000/Interactive API docshttp://localhost:8000/docsPublic resources APIhttp://localhost:8000/api/v1/resourcesHealth checkhttp://localhost:8000/healthThe seed loader inserts missing category and title pairs. It leaves existing rows unchanged, so older databases may still contain placeholders.Shut DownRun docker compose stop to stop the containers temporarily or docker compose down to remove the containers and network. Both preserve the PostgreSQL volume.ContributionThis project made in group with 18 member and 1 group leader.Group leader: KusumanjaliTeam member: ShaniTask: Containerise the application using Docker compose and Dockerfile. (I write Docker file and compose file as well and run it successfully)Team leader repo link: https://github.com/Kusumanjali-29/NRI-settle-easy.git
